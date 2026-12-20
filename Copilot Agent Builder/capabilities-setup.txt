@@ -1,0 +1,37 @@
+KNOWLEDGE LIBRARIAN - CAPABILITIES SETUP
+
+KNOWLEDGE
+Add this SharePoint URL:
+https://ottawacity.sharepoint.com/sites/LMSProject
+
+Add any additional approved SharePoint sites, libraries, folders, files, or OneDrive locations explicitly. Do not describe the agent as covering locations that are not configured.
+
+RECOMMENDED CAPABILITIES
+- OneDrive and SharePoint: Enable
+- Teams messages: Enable only if in organizational scope
+- Email: Enable only if in organizational scope
+- Meetings: Enable only if in organizational scope
+- Web Search: Optional; off is the safe default
+- Code Interpreter: Disable
+- Graphic Art: Disable
+
+PUBLIC WEB
+If Web Search is enabled, the agent is instructed to use it only after the user explicitly asks for public-web research. It must sanitize queries and must never submit internal project names, document titles, personal data, credentials, identifiers, confidential terms, or any other sensitive context.
+
+AZURE DEVOPS AND OTHER ENTERPRISE SYSTEMS
+No Azure DevOps action or connector is present in the exported agent. You can add read-only Azure DevOps grounding when an administrator has deployed either or both Microsoft 365 Copilot connectors:
+
+- Azure DevOps Work Items: work items, tasks, bugs, features, states, assignments, dates, descriptions, and work-item URLs
+- Azure DevOps Wiki: project and code wiki pages, content, versions, dates, and page URLs
+
+Follow azure-devops-setup.txt before adding either connector in Agent Builder. A Copilot Studio license is not required. You need Microsoft 365 Copilot licensing or eligible pay-as-you-go billing that covers Copilot connectors, an administrator-deployed connector, and access to the underlying Azure DevOps data.
+
+These connectors ground read-only indexed content; they are not live API actions. Agent Builder cannot create, update, assign, close, comment on, or otherwise modify Azure DevOps work items through this package.
+
+Do not select or claim a connector unless it appears in Agent Builder and a known DevOps source can be retrieved with a correct citation. Apply the same rule to every other enterprise connector.
+
+READ-ONLY BOUNDARY
+The package grants no create, update, send, schedule, assign, approve, delete, export, or other write capability.
+
+AVAILABILITY DISCLOSURE
+Capabilities selected in Agent Builder and the signed-in user's permissions determine actual access. An enabled capability does not prove that a particular source was searched or that a result exists.

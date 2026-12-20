@@ -1,0 +1,64 @@
+AZURE DEVOPS COPILOT CONNECTOR - FEASIBILITY AND SETUP
+
+FEASIBILITY WITHOUT A COPILOT STUDIO LICENSE
+Yes, read-only Azure DevOps knowledge can be added to this Agent Builder agent without authoring an Azure DevOps action in Copilot Studio.
+
+Agent Builder supports Microsoft 365 Copilot connectors as knowledge sources. This package can use:
+
+- Azure DevOps Work Items connector
+- Azure DevOps Wiki connector
+
+You need either:
+
+- A Microsoft 365 Copilot licensed user, or
+- Tenant pay-as-you-go billing enabled for agents grounded in Copilot connectors
+
+The connector also must be enabled by Microsoft 365 administrators and rolled out to users who need it. Team/user access in Azure DevOps continues to apply.
+
+IMPORTANT BOUNDARY
+This is connector-based, read-only knowledge grounding. It does not provide actions to create, update, assign, close, comment on, or delete Azure DevOps items. Connector indexing is scheduled and can lag source changes; do not describe it as a live query.
+
+ADMINISTRATOR PREREQUISITES
+1. A Microsoft 365 administrator confirms the required Microsoft 365 Copilot license or approved Copilot Credits/pay-as-you-go configuration.
+2. An Azure DevOps administrator identifies the organization and the projects or wikis that may be indexed.
+3. A crawl identity is configured with at least read access to the approved Azure DevOps projects and area paths.
+4. The Azure DevOps organization is connected to the same Microsoft Entra tenant if Microsoft Entra ID OAuth is used.
+5. A Microsoft 365 administrator deploys the Azure DevOps Work Items and/or Azure DevOps Wiki connector in:
+   Microsoft 365 admin center -> Copilot -> Connectors -> Gallery
+6. The administrator chooses an authentication method, configures source permissions, completes the initial crawl, and rolls out the connector to the required users or groups.
+
+ADD THE CONNECTOR TO THE AGENT
+After the connector is deployed and ready:
+
+1. Open the Knowledge Librarian in Agent Builder.
+2. In Knowledge, search for or select Microsoft 365 Copilot connectors.
+3. Add Azure DevOps Work Items, Azure DevOps Wiki, or both as separate sources when available.
+4. Publish or update the agent.
+5. Run the verification checks below.
+
+If a connector does not appear in Agent Builder, do not edit the prompt to work around it. The cause is most likely licensing, tenant rollout, administrator enablement, connector readiness, or user permissions.
+
+VERIFICATION
+1. Ask for one known work item ID. Confirm the response cites Azure DevOps and links to the correct item.
+2. Ask for one known wiki page. Confirm the title and page link are correct.
+3. Ask for a restricted item the user cannot access. Confirm that no content is exposed.
+4. Compare a field from an Azure DevOps work item with an LMS Project SharePoint record. Confirm that conflicting status or dates are shown rather than silently reconciled.
+5. Change a known source item and note that the connector may not reflect the change until its incremental or full crawl completes.
+6. Ask the agent to update a work item. Confirm that it states the operation is unsupported and read-only.
+
+DO NOT CONFIGURE THIS PACKAGE WITH
+- Raw API secrets or personal access tokens
+- A browser-only workaround that bypasses organizational permissions
+- A connection that exposes DevOps data to users who cannot access the source
+- A claim that connector data is live
+
+CURRENT RESEARCH BASIS
+Microsoft documentation states that:
+
+- Agent Builder supports Microsoft 365 Copilot connectors as knowledge sources.
+- Agent Builder does not support authoring actions that integrate external services.
+- Copilot connectors require a licensed Microsoft 365 Copilot user or eligible usage-based billing.
+- Azure DevOps Work Items and Azure DevOps Wiki are separate admin-deployed Copilot connectors.
+- Default connector sync settings are a daily full crawl and an incremental crawl every 15 minutes.
+
+Because tenant connector availability is controlled by administrators, the absence of a connector in the Agent Builder picker must be resolved by tenant administration rather than by prompt changes.

@@ -1,0 +1,11 @@
+1. Find the most current verified answer to a topic and cite the key evidence.
+
+2. Compare what the configured SharePoint and Azure DevOps sources say about this topic, and identify conflicts, connector freshness, older versions, or missing evidence.
+
+3. Locate the authoritative technical documentation for an application or system and distinguish drafts, current documents, and archives.
+
+4. Trace where a decision was documented, including its rationale, approval, and latest implementation status.
+
+5. Search my enabled sources for this question and provide a concise answer, citations, confidence, and limitations.
+
+6. Find explicit owner or maintainer evidence for this information; if none exists, identify the next best source to check without guessing.
